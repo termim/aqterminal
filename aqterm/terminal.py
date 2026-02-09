@@ -70,10 +70,18 @@ class TerminalWidget(QtWidgets.QWidget):
         self.setAttribute(QtCore.Qt.WidgetAttribute.WA_OpaquePaintEvent, True)
         self.setCursor(QtCore.Qt.CursorShape.IBeamCursor)
 
-        # Font
-        font = QtGui.QFont("Monospace", 9)
-        #font.setStyleStrategy(font.styleStrategy() | QtGui.QFont.ForceIntegerMetrics)
-        self.setFont(font)
+        self._last_update = None
+        self._screen = []
+        self._screen_history = []
+        self._history_index = 0
+        self._history_lines = 1000
+        self._text = []
+        self._cursor_rect = None
+        self._cursor_col = 0
+        self._cursor_row = 0
+        self._press_pos = None
+        self._selection = None
+        self._clipboard = QtWidgets.QApplication.clipboard()
 
         #Session
         self.session = session
@@ -88,22 +96,16 @@ class TerminalWidget(QtWidgets.QWidget):
         self.scrollBar.setValue(0)
         self.scrollBar.valueChanged.connect(self.on_scrollBar_valueChanged)
 
+        # Font
+        font = QtGui.QFont("Monospace", 9)
+        #font.setStyleStrategy(font.styleStrategy() | QtGui.QFont.ForceIntegerMetrics)
+        self.setFont(font)
+
         # Scheme
         self.scheme = scheme or ColorScheme.default()
 
-        self._last_update = None
-        self._screen = []
-        self._screen_history = []
-        self._history_index = 0
-        self._history_lines = 1000
-        self._text = []
-        self._cursor_rect = None
-        self._cursor_col = 0
-        self._cursor_row = 0
-        self._press_pos = None
-        self._selection = None
-        self._clipboard = QtWidgets.QApplication.clipboard()
         self.updateGeometry()
+
         self.terminal = Terminal(self._columns, self._rows)
 
 
