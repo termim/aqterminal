@@ -41,8 +41,8 @@ class MainWindow(QtWidgets.QMainWindow):
     def selectFont(self):
 
         dialog = QtWidgets.QFontDialog()
-        dialog.setOption(QtWidgets.QFontDialog.FontDialogOption.MonospacedFonts, True)
-        font, ok = dialog.getFont()
+        font, ok = dialog.getFont(self.font(), self, "Select Font",
+                                  QtWidgets.QFontDialog.FontDialogOption.MonospacedFonts)
         if API_NAME in ["PySide2", "PySide6"]:
             ok, font = font, ok
 
