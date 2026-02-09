@@ -870,7 +870,7 @@ class Terminal(object):
         elif p[0] == '7':
             self.vt100_out = 'WebShell'
         elif p[0] == '8':
-            self.vt100_out = __version__
+            self.vt100_out = '__version__'
         elif p[0] == '?6':
             x = self.cx + 1
             y = self.cy + 1
