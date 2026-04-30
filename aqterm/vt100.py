@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from __future__ import unicode_literals
 
 # This code is based on the source of pyqterm from Henning Schroeder (henning.schroeder@gmail.com)
 # License: GPL2
@@ -9,12 +8,8 @@ from __future__ import unicode_literals
 # http://vim.wikia.com/wiki/Xterm256_color_names_for_console_Vim
 # http://shallowsky.com/blog/2011/Jan/18/
 
-import sys
 import array
 from . import constants
-
-if sys.version_info.major == 3:
-    unichr = chr
 
 class Terminal(object):
     CHARACTERS = 0
@@ -238,7 +233,7 @@ class Terminal(object):
                     self.utf8_char = (self.utf8_char << 6) | (char & 0x3f)
                     if self.utf8_units_count == self.utf8_units_received:
                         if self.utf8_char<0x10000:
-                            o += unichr(self.utf8_char)
+                            o += chr(self.utf8_char)
                         self.utf8_units_count = self.utf8_units_received = 0
                 else:
                     o += '?'
@@ -248,7 +243,7 @@ class Terminal(object):
                     self.utf8_units_count = 0
             else:
                 if (char & 0x80) == 0x00:
-                    o += unichr(char)
+                    o += chr(char)
                 elif (char & 0xe0) == 0xc0:
                     self.utf8_units_count = 1
                     self.utf8_char = char & 0x1f
@@ -1005,13 +1000,13 @@ class Terminal(object):
                         char_msb = char & 0xf0
                         if char_msb == 0x20 or char == 0x3e:
                             # Intermediate bytes (added to function)
-                            self.vt100_parse_func += unichr(char)
+                            self.vt100_parse_func += chr(char)
                         elif char_msb == 0x30 and self.vt100_parse_state == 'csi':
                             # Parameter byte
-                            self.vt100_parse_param += unichr(char)
+                            self.vt100_parse_param += chr(char)
                         else:
                             # Function byte
-                            self.vt100_parse_func += unichr(char)
+                            self.vt100_parse_func += chr(char)
                             self.vt100_parse_process()
                         return True
         self.vt100_lastchar = char
@@ -1108,7 +1103,7 @@ class Terminal(object):
                     attr_ = attr
                 wx += self.utf8_charwidth(char)
                 if wx <= self.w:
-                    line[-1] += unichr(char)
+                    line[-1] += chr(char)
             screen.append(line)
 
         # Scroll values

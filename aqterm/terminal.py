@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-from __future__ import unicode_literals
 
 # This code is based on AjaxTerm/Web-Shell which included a fairly complete
 # vt100 implementation as well as a stable process multiplexer.
@@ -9,15 +8,8 @@ from __future__ import unicode_literals
 # License: GPL2
 
 import logging
-import sys
 
 logger = logging.getLogger(__name__)
-
-if sys.version_info.major < 3:
-    str = unicode
-    text_type = ( str, unicode )
-else:
-    text_type = str
 
 from qtpy import QtGui, QtCore, QtWidgets
 
