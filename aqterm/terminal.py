@@ -351,10 +351,18 @@ class TerminalWidget(QtWidgets.QWidget):
         key = event.key()
         modifiers = event.modifiers()
         ctrl = modifiers == QtCore.Qt.ControlModifier
+        ctrl_shift = modifiers == (QtCore.Qt.ControlModifier | QtCore.Qt.ShiftModifier)
         if ctrl and key == QtCore.Qt.Key.Key_Plus:
             self.zoom_in()
         elif ctrl and key == QtCore.Qt.Key.Key_Minus:
-                self.zoom_out()
+            self.zoom_out()
+        elif ctrl_shift and key == QtCore.Qt.Key.Key_C:
+            if self._selection:
+                self._clipboard.setText(self.text_selection(), QtGui.QClipboard.Clipboard)
+        elif ctrl_shift and key == QtCore.Qt.Key.Key_V:
+            clipboard_text = self._clipboard.text(QtGui.QClipboard.Clipboard)
+            if clipboard_text:
+                self.send(clipboard_text)
         else:
             if self.scrollBar.maximum() != self._history_index:
                 self.scrollBar.setValue(self.scrollBar.maximum())
@@ -388,7 +396,12 @@ class TerminalWidget(QtWidgets.QWidget):
                 self.zoom_out()
             event.ignore()
         else:
-            super(TerminalWidget, self).wheelEvent(event)
+            delta = event.angleDelta().y()
+            if delta > 0:
+                self.scrollBar.setValue(self.scrollBar.value() - 3)
+            elif delta < 0:
+                self.scrollBar.setValue(self.scrollBar.value() + 3)
+            event.accept()
 
     def mousePressEvent(self, event):
         button = event.button()
