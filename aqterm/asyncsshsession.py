@@ -22,7 +22,7 @@ class SSHClientSession(QtCore.QObject, asyncssh.SSHClientSession):
     @classmethod
     async def create_session(cls, host=None, program=None, term_type=None, term_size=None):
 
-        conn = await asyncssh.connect('localhost')
+        conn = await asyncssh.connect(host)
         chan, session = await conn.create_session(
                                     cls,
                                     program or '/usr/bin/bash',
