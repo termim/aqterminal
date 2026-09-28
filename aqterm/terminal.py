@@ -467,7 +467,7 @@ class TerminalWidget(QtWidgets.QWidget):
         return self._rows
 
     def mouseMoveEvent(self, event):
-        if self._press_pos:
+        if self._press_pos and self.rect().contains(event.pos()):
             move_pos = event.pos()
             self._selection = self._selection_rects(self._press_pos, move_pos)
 
